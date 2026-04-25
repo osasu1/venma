@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Venma — Your business, looked after.</title>
+<meta name="description" content="Venma helps African businesses sell more, get paid faster, and understand their growth.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #FFFFFF;
+  --off: #F9F7F4;
+  --off2: #F2EFE9;
+  --ink: #111111;
+  --ink2: #3A3A3A;
+  --ink3: #7A7A7A;
+  --ink4: #C4C4C4;
+  --border: #EBEBEB;
+  --border2: #D8D8D8;
+  --gold: #C49A3C;
+  --gold-light: #F5EDD6;
+  --green: #1C7C3E;
+  --green-light: #E8F5EE;
+  --wa: #25D366;
+  --serif: 'Bricolage Grotesque', sans-serif;
+  --sans: 'DM Sans', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--white);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+
+/* ── NAV ── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2.5rem;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .3s;
+}
+.nav.scrolled { border-color: var(--border); }
+
+.nav-logo {
+  display: flex; align-items: center; gap: 9px;
+  font-family: var(--serif); font-size: 19px;
+  font-weight: 600; letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.nav-mark {
+  width: 30px; height: 30px;
+  background: var(--ink); border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; color: white;
+}
+
+.nav-center {
+  display: flex; align-items: center; gap: 2rem;
+  position: absolute; left: 50%; transform: translateX(-50%);
+}
+.nav-center a {
+  font-size: 14px; color: var(--ink3);
+  font-weight: 400; transition: color .15s;
+}
+.nav-center a:hover { color: var(--ink); }
+
+.nav-right { display: flex; align-items: center; gap: 1rem; }
+.nav-link { font-size: 14px; color: var(--ink3); font-weight: 400; }
+.nav-link:hover { color: var(--ink); }
+.nav-btn {
+  background: var(--ink); color: white;
+  padding: 8px 20px; border-radius: 6px;
+  font-size: 14px; font-weight: 500;
+  transition: opacity .15s;
+}
+.nav-btn:hover { opacity: .85; }
+
+/* ── HERO ── */
+.hero {
+  padding: 160px 2.5rem 100px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(196,154,60,0.06) 0%, transparent 70%);
+}
+.hero-inner {
+  position: relative; z-index: 1;
+  max-width: 720px; margin: 0 auto;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--off2); border: 1px solid var(--border2);
+  padding: 5px 14px 5px 10px; border-radius: 30px;
+  font-size: 12.5px; color: var(--ink2); font-weight: 500;
+  margin-bottom: 2rem;
+}
+.hero-badge-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--wa); flex-shrink: 0;
+  animation: blink 2s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 600; line-height: 1.08;
+  letter-spacing: -0.04em; color: var(--ink);
+  margin-bottom: 1.4rem;
+}
+.hero p {
+  font-size: 18px; color: var(--ink3);
+  line-height: 1.7; font-weight: 300;
+  max-width: 480px; margin: 0 auto 2.5rem;
+}
+.hero-actions {
+  display: flex; align-items: center;
+  justify-content: center; gap: 12px;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 24px; border-radius: 8px;
+  font-size: 15px; font-weight: 500;
+  font-family: var(--sans); cursor: pointer;
+  transition: all .2s; border: none;
+}
+.btn-dark { background: var(--ink); color: white; }
+.btn-dark:hover { opacity: .88; }
+.btn-outline {
+  background: transparent; color: var(--ink2);
+  border: 1px solid var(--border2);
+}
+.btn-outline:hover { border-color: var(--ink2); color: var(--ink); }
+
+/* Hero image area */
+.hero-image {
+  margin-top: 5rem;
+  position: relative;
+}
+.hero-screen {
+  background: var(--off);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  max-width: 900px;
+  margin: 0 auto;
+  box-shadow:
+    0 1px 2px rgba(0,0,0,.04),
+    0 4px 16px rgba(0,0,0,.06),
+    0 24px 64px rgba(0,0,0,.08);
+}
+.screen-bar {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.screen-dots { display: flex; gap: 6px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot-r { background: #FF5F56; }
+.dot-y { background: #FEBC2E; }
+.dot-g { background: #28C840; }
+.screen-url {
+  flex: 1; background: var(--off); border: 1px solid var(--border);
+  border-radius: 6px; padding: 5px 12px;
+  font-size: 12px; color: var(--ink3); text-align: center;
+}
+.screen-body {
+  padding: 2.5rem;
+  display: grid; grid-template-columns: 220px 1fr;
+  gap: 2rem; min-height: 340px;
+}
+/* Sidebar */
+.screen-sidebar { display: flex; flex-direction: column; gap: .5rem; }
+.sidebar-logo {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 1.5rem;
+}
+.sidebar-mark {
+  width: 28px; height: 28px; background: var(--ink); border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; color: white; flex-shrink: 0;
+}
+.sidebar-name { font-size: 14px; font-weight: 600; color: var(--ink); }
+.sidebar-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px; border-radius: 7px;
+  font-size: 13px; color: var(--ink3); font-weight: 400;
+}
+.sidebar-item.active { background: var(--off2); color: var(--ink); font-weight: 500; }
+.sidebar-icon { font-size: 14px; width: 18px; text-align: center; flex-shrink: 0; }
+/* Main content */
+.screen-main { display: flex; flex-direction: column; gap: 1.5rem; }
+.screen-greeting { font-size: 12px; color: var(--ink3); margin-bottom: -.5rem; }
+.screen-title { font-size: 19px; font-weight: 600; font-family: var(--serif); color: var(--ink); letter-spacing: -.02em; }
+.metric-row { display: flex; gap: 12px; }
+.metric-box {
+  flex: 1; background: white; border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px 16px;
+}
+.metric-label { font-size: 11px; color: var(--ink3); margin-bottom: 4px; }
+.metric-value { font-size: 20px; font-weight: 600; color: var(--ink); font-family: var(--serif); letter-spacing: -.02em; }
+.metric-change { font-size: 11px; margin-top: 2px; }
+.change-up { color: var(--green); }
+.screen-insight {
+  background: var(--gold-light); border: 1px solid rgba(196,154,60,.2);
+  border-radius: 10px; padding: 14px 16px;
+}
+.si-label { font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+.si-text { font-size: 13px; color: var(--ink2); line-height: 1.55; }
+.screen-orders { display: flex; flex-direction: column; gap: 8px; }
+.order-row {
+  background: white; border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 14px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.order-info { }
+.order-name { font-size: 13px; font-weight: 500; color: var(--ink); }
+.order-time { font-size: 11px; color: var(--ink4); margin-top: 1px; }
+.order-right { display: flex; align-items: center; gap: 10px; }
+.order-amount { font-size: 13px; font-weight: 600; color: var(--ink); }
+.order-status {
+  font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 20px;
+}
+.status-paid { background: var(--green-light); color: var(--green); }
+.status-pending { background: var(--gold-light); color: var(--gold); }
+
+/* ── DIVIDER ── */
+.divider { border: none; border-top: 1px solid var(--border); }
+
+/* ── WHATSAPP SHOWCASE ── */
+.wa-section {
+  background: var(--off);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 7rem 2.5rem;
+  overflow: hidden;
+}
+.wa-inner { max-width: 1100px; margin: 0 auto; }
+.wa-top {
+  max-width: 520px;
+  margin-bottom: 5rem;
+}
+.wa-top h2 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600; letter-spacing: -.04em; line-height: 1.1;
+  color: var(--ink); margin-bottom: .8rem;
+}
+.wa-top p {
+  font-size: 16px; color: var(--ink3);
+  line-height: 1.7; font-weight: 300;
+}
+.wa-phones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+.wa-phone-col {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 1.2rem;
+  animation: floatPhone 6s ease-in-out infinite;
+}
+.wa-phone-col--center { animation-delay: 1s; }
+.wa-phone-col:last-child { animation-delay: 2s; }
+@keyframes floatPhone {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.wa-phone-label {
+  font-size: 11px; font-weight: 600; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--ink4);
+}
+.wa-phone-caption {
+  font-size: 13px; color: var(--ink3); font-weight: 300;
+  font-style: italic; text-align: center;
+}
+
+/* Phone frame */
+.wa-phone {
+  width: 100%;
+  max-width: 240px;
+  background: #1A1A1A;
+  border-radius: 36px;
+  padding: 10px;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.08),
+    0 24px 60px rgba(0,0,0,.18),
+    0 8px 20px rgba(0,0,0,.12);
+}
+.wa-phone-col--center .wa-phone {
+  max-width: 260px;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.1),
+    0 32px 80px rgba(0,0,0,.22),
+    0 12px 32px rgba(0,0,0,.16);
+}
+
+/* Phone inner screen */
+.wa-status-bar {
+  display: flex; justify-content: space-between;
+  padding: 6px 14px 2px;
+  font-size: 9px; color: rgba(255,255,255,.5);
+  font-family: var(--serif); font-weight: 600;
+}
+.wa-topbar {
+  display: flex; align-items: center;
+  background: #1F2C22;
+  padding: 8px 12px;
+  gap: 8px;
+}
+.wa-back { color: rgba(255,255,255,.6); font-size: 18px; line-height: 1; flex-shrink: 0; }
+.wa-more { color: rgba(255,255,255,.6); font-size: 16px; margin-left: auto; flex-shrink: 0; }
+.wa-peer { display: flex; align-items: center; gap: 7px; flex: 1; }
+.wa-peer-ava {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: #25D366; display: flex; align-items: center;
+  justify-content: center; font-size: 12px; font-weight: 700;
+  color: white; flex-shrink: 0;
+}
+.wa-peer-name { font-size: 11px; font-weight: 600; color: white; }
+.wa-peer-sub { font-size: 9px; color: rgba(255,255,255,.45); }
+
+/* Chat body */
+.wa-body {
+  background: #0C1A10;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  min-height: 280px;
+  padding: 10px 8px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+
+/* Date pill */
+.wa-date-pill {
+  align-self: center;
+  background: rgba(255,255,255,.08);
+  color: rgba(255,255,255,.45);
+  font-size: 8.5px; padding: 3px 10px;
+  border-radius: 10px; margin: 2px 0;
+}
+
+/* Bubbles */
+.wa-b {
+  max-width: 88%; padding: 7px 9px;
+  font-size: 10px; line-height: 1.5;
+  position: relative; word-break: break-word;
+}
+.wa-b.in {
+  background: #202C21;
+  border-radius: 0 10px 10px 10px;
+  color: #D4EDD8;
+  align-self: flex-start;
+}
+.wa-b.out {
+  background: #056162;
+  border-radius: 10px 0 10px 10px;
+  color: #D4F2D8;
+  align-self: flex-end;
+}
+.wa-b--gold {
+  background: #1E1A0D !important;
+  border: 1px solid rgba(196,154,60,.2);
+  color: #E8D8A0 !important;
+}
+.wa-b--gold b { color: #F0E0B0; }
+.wa-b b { color: #EBF5ED; }
+.wa-b i { color: rgba(212,237,216,.7); font-style: italic; }
+
+.wa-ts {
+  font-size: 8px; color: rgba(212,237,216,.35);
+  margin-top: 3px; text-align: left;
+}
+.wa-ts.r { text-align: right; }
+.wa-ticks { color: #53BDEB; }
+
+/* Stat rows inside bubble */
+.wa-row {
+  display: flex; justify-content: space-between;
+  align-items: center; padding: 2px 0;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  font-size: 9.5px;
+}
+.wa-row:last-of-type { border-bottom: none; margin-bottom: 4px; }
+.wa-row span { color: rgba(232,216,160,.6); }
+.wa-row b { color: #F0E0B0; }
+
+/* Bubble action buttons */
+.wa-b-btns {
+  border-top: 1px solid rgba(255,255,255,.08);
+  margin-top: 6px; padding-top: 5px;
+  display: flex; flex-direction: column; gap: 1px;
+}
+.wa-b-btn {
+  font-size: 9.5px; color: #53BDEB;
+  font-weight: 600; text-align: center;
+  padding: 3px 0; cursor: pointer;
+}
+
+/* Image preview in bubble */
+.wa-img-preview {
+  display: flex; align-items: center; gap: 7px;
+  background: rgba(0,0,0,.2); border-radius: 6px;
+  padding: 6px 8px; margin-bottom: 5px;
+}
+.wa-img-thumb {
+  width: 32px; height: 32px; border-radius: 4px;
+  background: rgba(255,255,255,.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; flex-shrink: 0;
+}
+.wa-img-name { font-size: 9px; color: rgba(212,242,216,.8); font-weight: 600; }
+.wa-img-size { font-size: 8px; color: rgba(212,242,216,.4); margin-top: 1px; }
+
+/* Composer */
+.wa-composer {
+  background: #1A2420;
+  padding: 7px 8px;
+  display: flex; align-items: center; gap: 7px;
+  border-radius: 0 0 26px 26px;
+}
+.wa-compose-field {
+  flex: 1; background: #2A3630;
+  border-radius: 18px; padding: 6px 12px;
+  font-size: 9.5px; color: rgba(255,255,255,.25);
+}
+.wa-compose-send {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: #25D366;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ── FEATURES ── */
+.features-section {
+  padding: 7rem 2.5rem;
+  max-width: 1100px; margin: 0 auto;
+}
+.features-header {
+  max-width: 560px; margin-bottom: 5rem;
+}
+.features-header .label {
+  font-size: 12px; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 1rem;
+}
+.features-header h2 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600; letter-spacing: -0.04em; line-height: 1.1;
+  color: var(--ink); margin-bottom: .8rem;
+}
+.features-header p { font-size: 16px; color: var(--ink3); line-height: 1.7; font-weight: 300; }
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px; background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 16px; overflow: hidden;
+}
+.feature-item {
+  background: white; padding: 2.5rem;
+  transition: background .2s;
+}
+.feature-item:hover { background: var(--off); }
+.fi-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; margin-bottom: 1.4rem;
+  background: var(--off);
+}
+.feature-item h3 {
+  font-family: var(--serif); font-size: 1.15rem;
+  font-weight: 600; letter-spacing: -0.02em;
+  color: var(--ink); margin-bottom: .5rem; line-height: 1.3;
+}
+.feature-item p { font-size: 13.5px; color: var(--ink3); line-height: 1.7; }
+
+/* ── INTELLIGENCE ── */
+.intelligence-section {
+  background: var(--ink);
+  padding: 7rem 2.5rem;
+}
+.intelligence-inner { max-width: 1100px; margin: 0 auto; }
+.intelligence-header {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: end; margin-bottom: 4rem;
+}
+.intelligence-header .label {
+  font-size: 12px; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; color: rgba(255,255,255,.3);
+  margin-bottom: 1rem;
+}
+.intelligence-header h2 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600; letter-spacing: -.04em; line-height: 1.1;
+  color: white;
+}
+.intelligence-header p { font-size: 15px; color: rgba(255,255,255,.45); line-height: 1.7; font-weight: 300; }
+
+.intel-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.07); border-radius: 14px; overflow: hidden;
+}
+.intel-item {
+  background: #161616; padding: 2rem;
+  transition: background .2s;
+}
+.intel-item:hover { background: #1C1C1C; }
+.intel-freq {
+  font-size: 10px; font-weight: 600; letter-spacing: .09em;
+  text-transform: uppercase; color: rgba(255,255,255,.25);
+  margin-bottom: .9rem;
+}
+.intel-item h4 {
+  font-family: var(--serif); font-size: 1rem;
+  font-weight: 600; color: white; margin-bottom: .4rem;
+  letter-spacing: -.01em;
+}
+.intel-item p { font-size: 12.5px; color: rgba(255,255,255,.38); line-height: 1.65; }
+
+/* ── STATS ── */
+.stats-section {
+  padding: 6rem 2.5rem;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.stats-inner {
+  max-width: 900px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 0; text-align: center;
+}
+.stat-item {
+  padding: 2rem;
+  border-right: 1px solid var(--border);
+}
+.stat-item:last-child { border-right: none; }
+.stat-value {
+  font-family: var(--serif);
+  font-size: 3rem; font-weight: 600;
+  letter-spacing: -.05em; color: var(--ink);
+  line-height: 1; margin-bottom: .5rem;
+}
+.stat-label { font-size: 14px; color: var(--ink3); font-weight: 300; }
+
+/* ── PRICING ── */
+.pricing-section {
+  padding: 7rem 2.5rem;
+  max-width: 1100px; margin: 0 auto;
+}
+.pricing-header {
+  text-align: center; max-width: 500px;
+  margin: 0 auto 4rem;
+}
+.pricing-header .label {
+  font-size: 12px; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 1rem;
+}
+.pricing-header h2 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600; letter-spacing: -.04em; line-height: 1.1;
+  color: var(--ink); margin-bottom: .8rem;
+}
+.pricing-header p { font-size: 15px; color: var(--ink3); line-height: 1.65; font-weight: 300; }
+
+.pricing-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.pricing-card {
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 2rem;
+  position: relative; transition: box-shadow .2s;
+}
+.pricing-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,.07); }
+.pricing-card.featured {
+  background: var(--ink); border-color: var(--ink);
+}
+.featured-badge {
+  position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+  background: var(--gold); color: white;
+  font-size: 10px; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; padding: 4px 12px;
+  border-radius: 0 0 8px 8px;
+}
+.plan-name {
+  font-size: 11px; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; margin-bottom: 1.2rem;
+}
+.pricing-card:not(.featured) .plan-name { color: var(--ink3); }
+.pricing-card.featured .plan-name { color: rgba(255,255,255,.4); }
+.plan-price {
+  font-family: var(--serif); font-size: 2rem;
+  font-weight: 700; letter-spacing: -.04em; line-height: 1;
+  margin-bottom: .3rem;
+}
+.pricing-card:not(.featured) .plan-price { color: var(--ink); }
+.pricing-card.featured .plan-price { color: white; }
+.plan-period {
+  font-size: 12px; margin-bottom: 1.8rem; font-weight: 300;
+}
+.pricing-card:not(.featured) .plan-period { color: var(--ink3); }
+.pricing-card.featured .plan-period { color: rgba(255,255,255,.35); }
+.plan-divider {
+  height: 1px; margin-bottom: 1.5rem;
+}
+.pricing-card:not(.featured) .plan-divider { background: var(--border); }
+.pricing-card.featured .plan-divider { background: rgba(255,255,255,.1); }
+.plan-features { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.plan-feat {
+  font-size: 13px; display: flex; gap: 8px; line-height: 1.4;
+  align-items: flex-start;
+}
+.pricing-card:not(.featured) .plan-feat { color: var(--ink2); }
+.pricing-card.featured .plan-feat { color: rgba(255,255,255,.7); }
+.pf-tick { flex-shrink: 0; margin-top: 1px; }
+.pricing-card:not(.featured) .pf-tick { color: var(--green); }
+.pricing-card.featured .pf-tick { color: var(--wa); }
+.plan-btn {
+  display: block; width: 100%; text-align: center;
+  margin-top: 2rem; padding: 11px;
+  border-radius: 8px; font-size: 14px; font-weight: 500;
+  font-family: var(--sans); cursor: pointer; transition: all .2s;
+  border: none;
+}
+.pricing-card:not(.featured) .plan-btn {
+  background: var(--off2); color: var(--ink);
+  border: 1px solid var(--border2);
+}
+.pricing-card:not(.featured) .plan-btn:hover { background: var(--ink); color: white; border-color: var(--ink); }
+.pricing-card.featured .plan-btn { background: var(--gold); color: white; }
+.pricing-card.featured .plan-btn:hover { opacity: .9; }
+
+/* ── CTA ── */
+.cta-section {
+  padding: 9rem 2.5rem;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(196,154,60,.05) 0%, transparent 70%);
+}
+.cta-inner { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
+.cta-section .label {
+  font-size: 12px; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem;
+  display: block;
+}
+.cta-section h2 {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 600; letter-spacing: -.04em; line-height: 1.1;
+  color: var(--ink); margin-bottom: 1rem;
+}
+.cta-section p { font-size: 16px; color: var(--ink3); line-height: 1.7; font-weight: 300; margin-bottom: 2.5rem; }
+
+.waitlist-form {
+  display: flex; gap: 8px;
+  max-width: 400px; margin: 0 auto 1rem;
+  background: white; border: 1px solid var(--border2);
+  border-radius: 10px; padding: 5px 5px 5px 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.05);
+}
+.waitlist-form:focus-within { border-color: var(--ink2); }
+.waitlist-input {
+  flex: 1; border: none; outline: none; background: transparent;
+  font-size: 14px; color: var(--ink); font-family: var(--sans);
+}
+.waitlist-input::placeholder { color: var(--ink4); }
+.waitlist-btn {
+  background: var(--ink); color: white;
+  border: none; border-radius: 7px;
+  padding: 9px 18px; font-size: 13px; font-weight: 500;
+  cursor: pointer; font-family: var(--sans);
+  transition: opacity .15s; flex-shrink: 0;
+}
+.waitlist-btn:hover { opacity: .85; }
+.cta-note { font-size: 12px; color: var(--ink4); }
+
+/* ── FOOTER ── */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 4rem 2.5rem;
+}
+.footer-inner { max-width: 1100px; margin: 0 auto; }
+.footer-top {
+  display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr;
+  gap: 3rem; margin-bottom: 3rem;
+  padding-bottom: 3rem; border-bottom: 1px solid var(--border);
+}
+.footer-brand .footer-logo {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 1rem;
+}
+.footer-brand .f-mark {
+  width: 26px; height: 26px; background: var(--ink);
+  border-radius: 6px; display: flex; align-items: center;
+  justify-content: center; font-size: 12px; font-weight: 700; color: white;
+}
+.footer-brand .f-name { font-family: var(--serif); font-size: 16px; font-weight: 600; }
+.footer-brand p { font-size: 13px; color: var(--ink3); line-height: 1.65; max-width: 220px; }
+.footer-col h5 {
+  font-size: 12px; font-weight: 600; color: var(--ink);
+  margin-bottom: 1rem; letter-spacing: -.01em;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.footer-col a { font-size: 13.5px; color: var(--ink3); transition: color .15s; }
+.footer-col a:hover { color: var(--ink); }
+.footer-bottom {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-copy { font-size: 12.5px; color: var(--ink4); }
+.footer-tag { font-size: 12.5px; color: var(--ink4); font-style: italic; }
+
+/* ── REVEAL ── */
+.reveal {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity .65s ease, transform .65s ease;
+}
+.reveal.in { opacity: 1; transform: none; }
+.reveal-2 { transition-delay: .1s; }
+.reveal-3 { transition-delay: .2s; }
+.reveal-4 { transition-delay: .3s; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px) {
+  .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+  .screen-body { grid-template-columns: 160px 1fr; }
+  .intelligence-header { grid-template-columns: 1fr; gap: 1.5rem; }
+  .wa-phones { gap: 1.5rem; }
+  .wa-phone { border-radius: 28px; }
+}
+@media(max-width:768px) {
+  .nav-center { display: none; }
+  .hero { padding: 130px 1.5rem 80px; }
+  .features-grid, .intel-grid { grid-template-columns: 1fr; }
+  .stats-inner { grid-template-columns: 1fr; }
+  .stat-item { border-right: none; border-bottom: 1px solid var(--border); padding: 1.5rem 2rem; }
+  .stat-item:last-child { border-bottom: none; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .screen-body { display: block; }
+  .screen-sidebar { display: none; }
+  .wa-phones { grid-template-columns: 1fr; gap: 3rem; align-items: center; }
+  .wa-phone-col { max-width: 280px; margin: 0 auto; width: 100%; }
+  .intelligence-header { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+@media(max-width:480px) {
+  .nav { padding: 0 1.25rem; }
+  .features-section, .pricing-section,
+  .wa-section, .cta-section, .footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .hero { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .footer-top { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a class="nav-logo" href="#">
+    <div class="nav-mark">V</div>
+    Venma
+  </a>
+  <div class="nav-center">
+    <a href="#features">Product</a>
+    <a href="#intelligence">Intelligence</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#">Company</a>
+  </div>
+  <div class="nav-right">
+    <a class="nav-link" href="#">Log in</a>
+    <a class="nav-btn" href="#waitlist">Get started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      Now live in Nigeria
+    </div>
+    <h1>Run your business.<br>Know your numbers.</h1>
+    <p>Everything a growing African business needs — in one place. Simple to start. Powerful as you scale.</p>
+    <div class="hero-actions">
+      <a href="#waitlist" class="btn btn-dark">Get started free</a>
+      <a href="#features" class="btn btn-outline">See the product →</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="hero-screen">
+      <div class="screen-bar">
+        <div class="screen-dots">
+          <div class="dot dot-r"></div>
+          <div class="dot dot-y"></div>
+          <div class="dot dot-g"></div>
+        </div>
+        <div class="screen-url">app.venma.co/dashboard</div>
+      </div>
+      <div class="screen-body">
+        <div class="screen-sidebar">
+          <div class="sidebar-logo">
+            <div class="sidebar-mark">V</div>
+            <div class="sidebar-name">Venma</div>
+          </div>
+          <div class="sidebar-item active"><span class="sidebar-icon">▤</span> Overview</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◫</span> Orders</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◈</span> Products</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◉</span> Customers</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◆</span> Payments</div>
+          <div class="sidebar-item"><span class="sidebar-icon">◎</span> Intelligence</div>
+        </div>
+        <div class="screen-main">
+          <div class="screen-greeting">Good morning, Chiamaka</div>
+          <div class="screen-title">Business Overview</div>
+          <div class="metric-row">
+            <div class="metric-box">
+              <div class="metric-label">Revenue this week</div>
+              <div class="metric-value">₦284,500</div>
+              <div class="metric-change change-up">↑ 18% from last week</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Orders completed</div>
+              <div class="metric-value">31</div>
+              <div class="metric-change change-up">↑ 5 from last week</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Repeat customers</div>
+              <div class="metric-value">74%</div>
+              <div class="metric-change" style="color:var(--ink3)">Excellent</div>
+            </div>
+          </div>
+          <div class="screen-insight">
+            <div class="si-label">This week's insight</div>
+            <div class="si-text">Your top customer Adaeze hasn't ordered in 21 days. A quick message could bring her back — Venma can write it for you.</div>
+          </div>
+          <div class="screen-orders">
+            <div class="order-row">
+              <div class="order-info">
+                <div class="order-name">Adaeze Okonkwo</div>
+                <div class="order-time">Ankara Wrap Dress · 2 hours ago</div>
+              </div>
+              <div class="order-right">
+                <div class="order-amount">₦18,500</div>
+                <div class="order-status status-paid">Paid</div>
+              </div>
+            </div>
+            <div class="order-row">
+              <div class="order-info">
+                <div class="order-name">Kelechi Eze</div>
+                <div class="order-time">Adire Crop Top · 4 hours ago</div>
+              </div>
+              <div class="order-right">
+                <div class="order-amount">₦7,000</div>
+                <div class="order-status status-pending">Pending</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+  <div class="features-header reveal">
+    <div class="label">The product</div>
+    <h2>Everything your business needs, connected.</h2>
+    <p>From your first order to your hundredth customer, Venma grows with you.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-item reveal">
+      <div class="fi-icon">🏪</div>
+      <h3>Your own storefront</h3>
+      <p>A clean, shareable shop that works anywhere — WhatsApp, Instagram, or a link in your bio. Customers browse and order without creating an account.</p>
+    </div>
+    <div class="feature-item reveal reveal-2">
+      <div class="fi-icon">💳</div>
+      <h3>Payments that just work</h3>
+      <p>Accept card, bank transfer, USSD, and mobile money. Every payment is automatically reconciled. No manual checking. No chasing.</p>
+    </div>
+    <div class="feature-item reveal reveal-3">
+      <div class="fi-icon">📋</div>
+      <h3>Order management</h3>
+      <p>Every order, every customer, every status — in one place. Confirm, update, and fulfil orders from wherever you are.</p>
+    </div>
+    <div class="feature-item reveal">
+      <div class="fi-icon">🧾</div>
+      <h3>Invoices and receipts</h3>
+      <p>Professional invoices generated automatically. Sent instantly to your customer. Stored permanently for your records.</p>
+    </div>
+    <div class="feature-item reveal reveal-2">
+      <div class="fi-icon">👥</div>
+      <h3>Customer history</h3>
+      <p>Know who your best customers are, what they've bought, and when they last ordered. Your customer relationships, finally organised.</p>
+    </div>
+    <div class="feature-item reveal reveal-3">
+      <div class="fi-icon">📦</div>
+      <h3>Inventory tracking</h3>
+      <p>Always know what you have in stock. Get notified before you run out. Products that sell out are automatically hidden from your store.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHATSAPP SECTION -->
+<section class="wa-section">
+  <div class="wa-inner">
+    <div class="wa-top reveal">
+      <div class="label">How it works</div>
+      <h2>Your whole business.<br>One conversation.</h2>
+      <p>Venma works where you already are. No new apps to learn — just a smarter way to run what you're already doing.</p>
+    </div>
+    <div class="wa-phones reveal reveal-2">
+
+      <div class="wa-phone-col">
+        <div class="wa-phone-label">New order</div>
+        <div class="wa-phone">
+          <div class="wa-status-bar"><span>9:41</span><span>●●● WiFi 🔋</span></div>
+          <div class="wa-topbar">
+            <span class="wa-back">‹</span>
+            <div class="wa-peer"><div class="wa-peer-ava">V</div><div><div class="wa-peer-name">Venma</div><div class="wa-peer-sub">online</div></div></div>
+            <span class="wa-more">⋮</span>
+          </div>
+          <div class="wa-body">
+            <div class="wa-b in">
+              🛎️ <b>New order #TF-0041</b><br><br>
+              Adaeze Okonkwo<br>
+              Ankara Wrap Dress × 1<br>
+              ₦18,500 · ✅ Paid<br>
+              Delivery: 24 Adeola Cres, Lekki
+              <div class="wa-b-btns">
+                <div class="wa-b-btn">✓ Confirm order</div>
+                <div class="wa-b-btn">✕ Reject</div>
+              </div>
+              <div class="wa-ts">2:14 PM</div>
+            </div>
+            <div class="wa-b out">
+              Confirm order 41
+              <div class="wa-ts r">2:15 PM <span class="wa-ticks">✓✓</span></div>
+            </div>
+            <div class="wa-b in">
+              ✅ Confirmed. Adaeze has been notified and will receive a WhatsApp update now.
+              <div class="wa-ts">2:15 PM</div>
+            </div>
+          </div>
+          <div class="wa-composer">
+            <div class="wa-compose-field">Message</div>
+            <div class="wa-compose-send"><svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></div>
+          </div>
+        </div>
+        <div class="wa-phone-caption">Two words. Order confirmed.</div>
+      </div>
+
+      <div class="wa-phone-col wa-phone-col--center">
+        <div class="wa-phone-label">Every Monday · 8am</div>
+        <div class="wa-phone">
+          <div class="wa-status-bar"><span>8:00</span><span>●●● WiFi 🔋</span></div>
+          <div class="wa-topbar">
+            <span class="wa-back">‹</span>
+            <div class="wa-peer"><div class="wa-peer-ava">V</div><div><div class="wa-peer-name">Venma</div><div class="wa-peer-sub">Business account</div></div></div>
+            <span class="wa-more">⋮</span>
+          </div>
+          <div class="wa-body">
+            <div class="wa-date-pill">Monday, 21 April</div>
+            <div class="wa-b in wa-b--gold">
+              <b>Your weekly report</b><br>
+              Chiamaka's Fashion<br><br>
+              <div class="wa-row"><span>Revenue</span><b>₦284,500 ↑18%</b></div>
+              <div class="wa-row"><span>Orders done</span><b>31</b></div>
+              <div class="wa-row"><span>New customers</span><b>8</b></div>
+              <div class="wa-row"><span>Health score</span><b>78/100 🟢</b></div>
+              <br>
+              <i>Your strongest week in 6. Adaeze hasn't ordered in 21 days — a good moment to reach out.</i>
+              <div class="wa-ts">8:00 AM</div>
+            </div>
+            <div class="wa-b out">
+              Write me a message for Adaeze
+              <div class="wa-ts r">8:05 AM <span class="wa-ticks">✓✓</span></div>
+            </div>
+            <div class="wa-b in">
+              <i>"Hi Adaeze! 👋 We just got new Ankara styles in — thought of you immediately. Take a look 👇 [your link]"</i>
+              <div class="wa-ts">8:05 AM</div>
+            </div>
+          </div>
+          <div class="wa-composer">
+            <div class="wa-compose-field">Message</div>
+            <div class="wa-compose-send"><svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></div>
+          </div>
+        </div>
+        <div class="wa-phone-caption">Your advisor. Every week.</div>
+      </div>
+
+      <div class="wa-phone-col">
+        <div class="wa-phone-label">Adding a product</div>
+        <div class="wa-phone">
+          <div class="wa-status-bar"><span>9:06</span><span>●●● WiFi 🔋</span></div>
+          <div class="wa-topbar">
+            <span class="wa-back">‹</span>
+            <div class="wa-peer"><div class="wa-peer-ava">V</div><div><div class="wa-peer-name">Venma</div><div class="wa-peer-sub">online</div></div></div>
+            <span class="wa-more">⋮</span>
+          </div>
+          <div class="wa-body">
+            <div class="wa-b out">
+              <div class="wa-img-preview">
+                <div class="wa-img-thumb"><span>🖼</span></div>
+                <div class="wa-img-meta"><div class="wa-img-name">IMG_4821.jpg</div><div class="wa-img-size">2.3 MB</div></div>
+              </div>
+              Ankara Wrap Dress ₦18500
+              <div class="wa-ts r">9:06 AM <span class="wa-ticks">✓✓</span></div>
+            </div>
+            <div class="wa-b in">
+              ✅ <b>Product added!</b><br><br>
+              Ankara Wrap Dress<br>
+              Price: ₦18,500<br>
+              Status: Available ✓
+              <div class="wa-b-btns">
+                <div class="wa-b-btn">📋 View all products</div>
+                <div class="wa-b-btn">🔗 Share my shop</div>
+              </div>
+              <div class="wa-ts">9:06 AM</div>
+            </div>
+          </div>
+          <div class="wa-composer">
+            <div class="wa-compose-field">Message</div>
+            <div class="wa-compose-send"><svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></div>
+          </div>
+        </div>
+        <div class="wa-phone-caption">Photo + price. Product live.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <div class="stat-value">40M+</div>
+      <div class="stat-label">SMEs in Nigeria alone</div>
+    </div>
+    <div class="stat-item reveal reveal-2">
+      <div class="stat-value">8 min</div>
+      <div class="stat-label">Average setup time</div>
+    </div>
+    <div class="stat-item reveal reveal-3">
+      <div class="stat-value">₦0</div>
+      <div class="stat-label">To get started</div>
+    </div>
+  </div>
+</div>
+
+<!-- INTELLIGENCE -->
+<section class="intelligence-section" id="intelligence">
+  <div class="intelligence-inner">
+    <div class="intelligence-header">
+      <div class="reveal">
+        <div class="label">Venma Intelligence</div>
+        <h2>Your business advisor. Every week.</h2>
+      </div>
+      <p class="reveal reveal-2">Venma analyses your business data and delivers clear, actionable insights — automatically. No reports to run. No dashboards to check. Just answers, when you need them.</p>
+    </div>
+    <div class="intel-grid reveal reveal-2">
+      <div class="intel-item">
+        <div class="intel-freq">Weekly · Monday</div>
+        <h4>Business summary</h4>
+        <p>Revenue, orders, and trends from the past week — with a plain-English narrative and one recommendation.</p>
+      </div>
+      <div class="intel-item">
+        <div class="intel-freq">Weekly · Biweekly</div>
+        <h4>Cashflow position</h4>
+        <p>What you've collected, what's outstanding, and your safe-to-spend estimate for the week ahead.</p>
+      </div>
+      <div class="intel-item">
+        <div class="intel-freq">Monthly</div>
+        <h4>Customer insights</h4>
+        <p>Who your best customers are, who's drifting away, and personalised messages to bring them back.</p>
+      </div>
+      <div class="intel-item">
+        <div class="intel-freq">Automated alerts</div>
+        <h4>Receivables tracking</h4>
+        <p>Unpaid orders flagged automatically at 48h, 72h, and 7 days — with a ready-to-send follow-up message.</p>
+      </div>
+      <div class="intel-item">
+        <div class="intel-freq">Weekly · Friday</div>
+        <h4>Sales trends</h4>
+        <p>Which products are growing, which are slowing. What to push this week and what needs attention.</p>
+      </div>
+      <div class="intel-item">
+        <div class="intel-freq">Weekly score</div>
+        <h4>Business health score</h4>
+        <p>A 0–100 score across six dimensions of your business. Watch it rise as Venma helps you improve.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="pricing-header reveal">
+    <div class="label">Pricing</div>
+    <h2>Start free.<br>Scale as you grow.</h2>
+    <p>No credit card required. Switch plans or cancel anytime.</p>
+  </div>
+  <div class="pricing-grid reveal reveal-2">
+    <div class="pricing-card">
+      <div class="plan-name">Free</div>
+      <div class="plan-price">₦0</div>
+      <div class="plan-period">Forever free</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li class="plan-feat"><span class="pf-tick">✓</span> 1 storefront</li>
+        <li class="plan-feat"><span class="pf-tick">✓</span> Up to 30 orders/month</li>
+        <li class="plan-feat"><span class="pf-tick">✓</span> Paystack payments</li>
+        <li class="plan-feat"><span class="pf-tick">✓</span> Basic invoicing</li>
+        <li class="plan-feat"><span class="pf-tick">✓</span> Daily revenue summary</li>
+      </ul>
+      <a href="#waitlist" class="plan-btn">Get started</a>
+    </div>
+    <div class="pricing-card">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price">₦3,500</div>
+      <div class="plan-period">per month</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li class="plan-feat"><span class="pf-tick">✓</span> Everything in Free</li>
+        <li class="plan-feat"><span class="pf-tick">✓</span> Unlimited orders</li>
+        <li class="plan-feat"><span class="pf-tick">✓</span> Weekly business summary</li>
+        <li class="plan-feat"><span class="pf-tick">✓</span> Cashflow insights</li>
+        <li class="plan-feat"><span class="pf-tick">✓</span> Receivables alerts</li>
+      </ul>
+      <a href="#waitlist" class="plan-btn">Get started</a>
+    </div>
+    <div class="pricing-card featured">
+      <div class="featured-badge">Most popular</div>
+      <div class="plan-name">Growth</div>
+      <div class="plan-price">₦9,000</div>
+      <div class="plan-period">per month</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li class="plan-feat"><span class="pf-tick">✓</span> Everything in Starter</li>
+        <li class="plan-feat"><span class="pf-tick">✓</span> Full intelligence suite</li>
+        <li class="plan-feat"><span class="pf-tick">✓</span> Customer analysis</li>
+        <li class="plan-feat"><span class="pf-tick">✓</span> Business health score</li>
+        <li class="plan-feat"><span class="pf-tick">✓</span> AI-generated insights</li>
+        <li class="plan-feat"><span class="pf-tick">✓</span> Multi-staff access</li>
+      </ul>
+      <a href="#waitlist" class="plan-btn">Get started</a>
+    </div>
+    <div class="pricing-card">
+      <div class="plan-name">Business</div>
+      <div class="plan-price">₦25,000</div>
+      <div class="plan-period">per month</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li class="plan-feat"><span class="pf-tick">✓</span> Everything in Growth</li>
+        <li class="plan-feat"><span class="pf-tick">✓</span> API access</li>
+        <li class="plan-feat"><span class="pf-tick">✓</span> Logistics integration</li>
+        <li class="plan-feat"><span class="pf-tick">✓</span> Multi-vendor network</li>
+        <li class="plan-feat"><span class="pf-tick">✓</span> White-label storefront</li>
+        <li class="plan-feat"><span class="pf-tick">✓</span> Priority support</li>
+      </ul>
+      <a href="#waitlist" class="plan-btn">Contact us</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- CTA -->
+<section class="cta-section" id="waitlist">
+  <div class="cta-bg"></div>
+  <div class="cta-inner">
+    <span class="label">Early access</span>
+    <h2>Ready to see your business clearly?</h2>
+    <p>Join the waitlist. The first 500 vendors on the Growth plan get their first 3 months free.</p>
+    <form class="waitlist-form" onsubmit="join(event)">
+      <input class="waitlist-input" type="tel" id="phone" placeholder="Your WhatsApp number">
+      <button class="waitlist-btn" type="submit">Join waitlist</button>
+    </form>
+    <div class="cta-note" id="note">No spam. Just your launch invite.</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="f-mark">V</div>
+          <span class="f-name">Venma</span>
+        </div>
+        <p>The business platform built for African entrepreneurs.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Product</h5>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#intelligence">Intelligence</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#">Changelog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Security</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Venma Technologies Ltd. · Lagos, Nigeria.</div>
+      <div class="footer-tag">Your business, looked after.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+}, { passive: true });
+
+// Reveal
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.08 });
+reveals.forEach(r => io.observe(r));
+
+// Waitlist
+function join(e) {
+  e.preventDefault();
+  const v = document.getElementById('phone').value;
+  const note = document.getElementById('note');
+  if (v.replace(/\D/g,'').length >= 8) {
+    note.textContent = "✓ You're on the list. We'll be in touch.";
+    note.style.color = '#1C7C3E';
+    document.getElementById('phone').value = '';
+  } else {
+    note.textContent = 'Please enter a valid WhatsApp number.';
+    note.style.color = '#C04040';
+  }
+}
+</script>
+</body>
+</html>
